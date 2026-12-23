@@ -203,6 +203,10 @@ interface EventBehaviorFacadeInterface
      * - The stored events are triggered by {@link \Spryker\Zed\EventBehavior\Business\EventBehaviorFacadeInterface::triggerRuntimeEvents()}.
      *
      * @api
+     *
+     * @param \Generated\Shared\Transfer\DeferredEventTransfer $deferredEventTransfer
+     *
+     * @return void
      */
     public function triggerDeferredEvent(DeferredEventTransfer $deferredEventTransfer): void;
 }

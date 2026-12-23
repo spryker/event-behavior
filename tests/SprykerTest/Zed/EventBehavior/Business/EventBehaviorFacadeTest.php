@@ -163,6 +163,9 @@ class EventBehaviorFacadeTest extends Unit
         $this->tester->getFacade()->triggerLostEvents();
     }
 
+    /**
+     * @return void
+     */
     public function testGivenDeferredEventWhenRuntimeEventsAreTriggeredThenAllEntityIdsAreTriggeredInOneBulk(): void
     {
         // Arrange
@@ -191,6 +194,9 @@ class EventBehaviorFacadeTest extends Unit
         $this->assertSame(0, SpyEventBehaviorEntityChangeQuery::create()->count());
     }
 
+    /**
+     * @return void
+     */
     public function testGivenDeferredEventWithoutEntityIdsWhenCreatedThenNothingIsStored(): void
     {
         // Act

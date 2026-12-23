@@ -17,12 +17,21 @@ class DeferredEventCreator implements DeferredEventCreatorInterface
 {
     protected const int ENTITY_IDS_CHUNK_SIZE = 500;
 
+    /**
+     * @param \Spryker\Zed\EventBehavior\Persistence\EventBehaviorEntityManagerInterface $eventBehaviorEntityManager
+     * @param \Spryker\Zed\EventBehavior\Dependency\Service\EventBehaviorToUtilEncodingInterface $utilEncodingService
+     */
     public function __construct(
         protected EventBehaviorEntityManagerInterface $eventBehaviorEntityManager,
         protected EventBehaviorToUtilEncodingInterface $utilEncodingService,
     ) {
     }
 
+    /**
+     * @param \Generated\Shared\Transfer\DeferredEventTransfer $deferredEventTransfer
+     *
+     * @return void
+     */
     public function createDeferredEvent(DeferredEventTransfer $deferredEventTransfer): void
     {
         $eventName = $deferredEventTransfer->getEventNameOrFail();

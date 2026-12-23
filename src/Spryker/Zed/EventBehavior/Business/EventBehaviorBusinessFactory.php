@@ -129,6 +129,9 @@ class EventBehaviorBusinessFactory extends AbstractBusinessFactory
         return $this->getProvidedDependency(EventBehaviorDependencyProvider::FACADE_PROPEL);
     }
 
+    /**
+     * @return \Spryker\Zed\EventBehavior\Business\DeferredEvent\DeferredEventCreatorInterface
+     */
     public function createDeferredEventCreator(): DeferredEventCreatorInterface
     {
         return new DeferredEventCreator(

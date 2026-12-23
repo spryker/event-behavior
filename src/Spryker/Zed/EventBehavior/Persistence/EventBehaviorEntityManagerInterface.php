@@ -23,5 +23,11 @@ interface EventBehaviorEntityManagerInterface
      */
     public function deleteEventBehaviorEntityByProcessId(string $processId): int;
 
+    /**
+     * @param string $data
+     * @param string $processId
+     *
+     * @return void
+     */
     public function createEventBehaviorEntityChange(string $data, string $processId): void;
 }

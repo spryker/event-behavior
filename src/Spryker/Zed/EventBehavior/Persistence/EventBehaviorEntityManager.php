@@ -41,6 +41,12 @@ class EventBehaviorEntityManager extends AbstractEntityManager implements EventB
             ->delete();
     }
 
+    /**
+     * @param string $data
+     * @param string $processId
+     *
+     * @return void
+     */
     public function createEventBehaviorEntityChange(string $data, string $processId): void
     {
         (new SpyEventBehaviorEntityChange())

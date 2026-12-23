@@ -11,5 +11,10 @@ use Generated\Shared\Transfer\DeferredEventTransfer;
 
 interface DeferredEventCreatorInterface
 {
+    /**
+     * @param \Generated\Shared\Transfer\DeferredEventTransfer $deferredEventTransfer
+     *
+     * @return void
+     */
     public function createDeferredEvent(DeferredEventTransfer $deferredEventTransfer): void;
 }

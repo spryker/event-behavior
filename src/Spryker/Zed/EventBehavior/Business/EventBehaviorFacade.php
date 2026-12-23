@@ -218,6 +218,10 @@ class EventBehaviorFacade extends AbstractFacade implements EventBehaviorFacadeI
      * {@inheritDoc}
      *
      * @api
+     *
+     * @param \Generated\Shared\Transfer\DeferredEventTransfer $deferredEventTransfer
+     *
+     * @return void
      */
     public function triggerDeferredEvent(DeferredEventTransfer $deferredEventTransfer): void
     {
