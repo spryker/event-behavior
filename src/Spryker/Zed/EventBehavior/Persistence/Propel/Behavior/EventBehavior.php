@@ -32,6 +32,8 @@ class EventBehavior extends Behavior
      */
     public const EVENT_CHANGE_ENTITY_ID = 'id';
 
+    public const string EVENT_CHANGE_ENTITY_IDS = 'ids';
+
     /**
      * @var string
      */

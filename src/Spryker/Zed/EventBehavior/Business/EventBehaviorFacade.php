@@ -7,6 +7,7 @@
 
 namespace Spryker\Zed\EventBehavior\Business;
 
+use Generated\Shared\Transfer\DeferredEventTransfer;
 use Generated\Shared\Transfer\EventTriggerResponseTransfer;
 use Generated\Shared\Transfer\HydrateEventsRequestTransfer;
 use Generated\Shared\Transfer\HydrateEventsResponseTransfer;
@@ -211,5 +212,15 @@ class EventBehaviorFacade extends AbstractFacade implements EventBehaviorFacadeI
         $this->getFactory()
             ->createListenerTrigger()
             ->triggerEventListenerByName($eventListenerName, $transferData, $format, $eventName);
+    }
+
+    /**
+     * {@inheritDoc}
+     *
+     * @api
+     */
+    public function triggerDeferredEvent(DeferredEventTransfer $deferredEventTransfer): void
+    {
+        $this->getFactory()->createDeferredEventCreator()->createDeferredEvent($deferredEventTransfer);
     }
 }

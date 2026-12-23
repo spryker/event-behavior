@@ -10,6 +10,7 @@ namespace SprykerTest\Zed\EventBehavior\Business;
 use Codeception\Test\Unit;
 use DateInterval;
 use DateTime;
+use Generated\Shared\Transfer\DeferredEventTransfer;
 use Generated\Shared\Transfer\EventEntityTransfer;
 use Generated\Shared\Transfer\HydrateEventsRequestTransfer;
 use Orm\Zed\EventBehavior\Persistence\SpyEventBehaviorEntityChange;
@@ -160,6 +161,43 @@ class EventBehaviorFacadeTest extends Unit
 
         // Act
         $this->tester->getFacade()->triggerLostEvents();
+    }
+
+    public function testGivenDeferredEventWhenRuntimeEventsAreTriggeredThenAllEntityIdsAreTriggeredInOneBulk(): void
+    {
+        // Arrange
+        $triggeredEvents = [];
+        $eventFacadeMock = $this->createEventFacadeMockBridge();
+        $eventFacadeMock->method('triggerBulk')->willReturnCallback(
+            function (string $eventName, array $eventEntityTransfers) use (&$triggeredEvents): void {
+                $triggeredEvents[] = [$eventName, array_values(array_map(
+                    static fn (EventEntityTransfer $eventEntityTransfer): int => $eventEntityTransfer->getIdOrFail(),
+                    $eventEntityTransfers,
+                ))];
+            },
+        );
+        $this->tester->setDependency(EventBehaviorDependencyProvider::FACADE_EVENT, $eventFacadeMock);
+
+        // Act
+        $this->tester->getFacade()->triggerDeferredEvent(
+            (new DeferredEventTransfer())->setEventName('Test.publish')->setEntityIds([11, 12, 13]),
+        );
+
+        // Assert
+        $this->assertSame([], $triggeredEvents);
+        $this->assertSame(1, SpyEventBehaviorEntityChangeQuery::create()->count());
+        $this->tester->getFacade()->triggerRuntimeEvents();
+        $this->assertSame([['Test.publish', [11, 12, 13]]], $triggeredEvents);
+        $this->assertSame(0, SpyEventBehaviorEntityChangeQuery::create()->count());
+    }
+
+    public function testGivenDeferredEventWithoutEntityIdsWhenCreatedThenNothingIsStored(): void
+    {
+        // Act
+        $this->tester->getFacade()->triggerDeferredEvent((new DeferredEventTransfer())->setEventName('Test.publish'));
+
+        // Assert
+        $this->assertSame(0, SpyEventBehaviorEntityChangeQuery::create()->count());
     }
 
     /**

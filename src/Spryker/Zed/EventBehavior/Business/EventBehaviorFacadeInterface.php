@@ -7,6 +7,7 @@
 
 namespace Spryker\Zed\EventBehavior\Business;
 
+use Generated\Shared\Transfer\DeferredEventTransfer;
 use Generated\Shared\Transfer\EventTriggerResponseTransfer;
 use Generated\Shared\Transfer\HydrateEventsRequestTransfer;
 use Generated\Shared\Transfer\HydrateEventsResponseTransfer;
@@ -192,4 +193,16 @@ interface EventBehaviorFacadeInterface
      * @return void
      */
     public function triggerEventListenerByName(string $eventListenerName, string $transferData, string $format, string $eventName): void;
+
+    /**
+     * Specification:
+     * - Requires `DeferredEventTransfer.eventName` to be set.
+     * - Stores the event for all `DeferredEventTransfer.entityIds` in Persistence as part of the current database transaction.
+     * - Stores up to 500 entity IDs in one record.
+     * - Does nothing if `DeferredEventTransfer.entityIds` is empty or if event behavior is disabled.
+     * - The stored events are triggered by {@link \Spryker\Zed\EventBehavior\Business\EventBehaviorFacadeInterface::triggerRuntimeEvents()}.
+     *
+     * @api
+     */
+    public function triggerDeferredEvent(DeferredEventTransfer $deferredEventTransfer): void;
 }

@@ -26,6 +26,11 @@
         <property name="additionalValues" type="array" singular="additionalValue"/>
     </transfer>
 
+    <transfer name="DeferredEvent" strict="true">
+        <property name="eventName" type="string" description="Name of the event to trigger at the end of the request or console command"/>
+        <property name="entityIds" type="int[]" singular="idEntity" description="IDs of the entities to trigger the event for"/>
+    </transfer>
+
     <transfer name="EventTriggerResponse">
         <property name="isSuccessful" type="bool"/>
         <property name="isEventTriggeringActive" type="bool"/>
