@@ -100,6 +100,8 @@ class EventBehaviorDependencyProvider extends AbstractBundleDependencyProvider
     }
 
     /**
+     * @api
+     *
      * @return array<\Spryker\Zed\EventBehavior\Dependency\Plugin\EventResourcePluginInterface>
      */
     protected function getEventTriggerResourcePlugins()

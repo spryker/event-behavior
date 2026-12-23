@@ -7,6 +7,7 @@
 
 namespace Spryker\Zed\EventBehavior\Persistence;
 
+use Orm\Zed\EventBehavior\Persistence\SpyEventBehaviorEntityChange;
 use Spryker\Zed\Kernel\Persistence\AbstractEntityManager;
 
 /**
@@ -38,5 +39,19 @@ class EventBehaviorEntityManager extends AbstractEntityManager implements EventB
             ->createEventBehaviorEntityChangeQuery()
             ->filterByProcessId($processId)
             ->delete();
+    }
+
+    /**
+     * @param string $data
+     * @param string $processId
+     *
+     * @return void
+     */
+    public function createEventBehaviorEntityChange(string $data, string $processId): void
+    {
+        (new SpyEventBehaviorEntityChange())
+            ->setData($data)
+            ->setProcessId($processId)
+            ->save();
     }
 }

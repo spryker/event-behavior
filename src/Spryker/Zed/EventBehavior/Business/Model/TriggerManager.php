@@ -12,6 +12,7 @@ use DateTime;
 use Generated\Shared\Transfer\EventEntityTransfer;
 use Generated\Shared\Transfer\EventTriggerResponseTransfer;
 use Orm\Zed\EventBehavior\Persistence\Base\SpyEventBehaviorEntityChangeQuery as BaseSpyEventBehaviorEntityChangeQuery;
+use Orm\Zed\EventBehavior\Persistence\SpyEventBehaviorEntityChange;
 use Orm\Zed\EventBehavior\Persistence\SpyEventBehaviorEntityChangeQuery;
 use Spryker\Zed\EventBehavior\Dependency\Facade\EventBehaviorToEventInterface;
 use Spryker\Zed\EventBehavior\Dependency\Facade\EventBehaviorToPropelFacadeInterface;
@@ -261,6 +262,14 @@ class TriggerManager implements TriggerManagerInterface
             $stringData = $event->getData();
             /** @var array<string, mixed> $data */
             $data = $this->utilEncodingService->decodeJson($stringData, true);
+
+            if (isset($data[EventBehavior::EVENT_CHANGE_ENTITY_IDS])) {
+                $eventEntityTransfersByEvent = $this->addDeferredEventEntityTransfers($eventEntityTransfersByEvent, $data, $event);
+                $triggeredRows++;
+
+                continue;
+            }
+
             $id = $data[EventBehavior::EVENT_CHANGE_ENTITY_ID];
             $eventEntityTransfer = new EventEntityTransfer();
             $eventEntityTransfer->setEvent($data[EventBehavior::EVENT_CHANGE_NAME]);
@@ -290,6 +299,29 @@ class TriggerManager implements TriggerManagerInterface
         }
 
         return $triggeredRows;
+    }
+
+    /**
+     * @param array<string, array<int|string, \Generated\Shared\Transfer\EventEntityTransfer>> $eventEntityTransfersByEvent
+     * @param array<string, mixed> $data
+     *
+     * @return array<string, array<int|string, \Generated\Shared\Transfer\EventEntityTransfer>>
+     */
+    protected function addDeferredEventEntityTransfers(
+        array $eventEntityTransfersByEvent,
+        array $data,
+        SpyEventBehaviorEntityChange $event
+    ): array {
+        $eventName = $data[EventBehavior::EVENT_CHANGE_NAME];
+
+        foreach ($data[EventBehavior::EVENT_CHANGE_ENTITY_IDS] as $idEntity) {
+            $eventEntityTransfersByEvent[$eventName][$idEntity] = (new EventEntityTransfer())
+                ->setEvent($eventName)
+                ->setId($idEntity)
+                ->setTimestamp($event->getCreatedAt()?->getTimestamp());
+        }
+
+        return $eventEntityTransfersByEvent;
     }
 
     /**

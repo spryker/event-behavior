@@ -7,6 +7,8 @@
 
 namespace Spryker\Zed\EventBehavior\Business;
 
+use Spryker\Zed\EventBehavior\Business\DeferredEvent\DeferredEventCreator;
+use Spryker\Zed\EventBehavior\Business\DeferredEvent\DeferredEventCreatorInterface;
 use Spryker\Zed\EventBehavior\Business\ListenerTrigger\ListenerTrigger;
 use Spryker\Zed\EventBehavior\Business\ListenerTrigger\ListenerTriggerInterface;
 use Spryker\Zed\EventBehavior\Business\Model\EventEntityTransferFilter;
@@ -125,5 +127,16 @@ class EventBehaviorBusinessFactory extends AbstractBusinessFactory
     public function getPropelFacade(): EventBehaviorToPropelFacadeInterface
     {
         return $this->getProvidedDependency(EventBehaviorDependencyProvider::FACADE_PROPEL);
+    }
+
+    /**
+     * @return \Spryker\Zed\EventBehavior\Business\DeferredEvent\DeferredEventCreatorInterface
+     */
+    public function createDeferredEventCreator(): DeferredEventCreatorInterface
+    {
+        return new DeferredEventCreator(
+            $this->getEntityManager(),
+            $this->getUtilEncodingService(),
+        );
     }
 }
