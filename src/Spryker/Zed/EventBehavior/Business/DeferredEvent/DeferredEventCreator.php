@@ -27,7 +27,7 @@ class DeferredEventCreator implements DeferredEventCreatorInterface
     {
         $eventName = $deferredEventTransfer->getEventNameOrFail();
 
-        foreach (array_chunk($deferredEventTransfer->getEntityIds(), static::ENTITY_IDS_CHUNK_SIZE) as $entityIds) {
+        foreach (array_chunk($deferredEventTransfer->getEntityIds(), max(1, static::ENTITY_IDS_CHUNK_SIZE)) as $entityIds) {
             $this->eventBehaviorEntityManager->createEventBehaviorEntityChange(
                 (string)$this->utilEncodingService->encodeJson([
                     EventBehavior::EVENT_CHANGE_NAME => $eventName,
